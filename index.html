@@ -7,29 +7,29 @@
   <meta name="description" content="BLOB — um pequeno jogo arcade. Salta, desvia-te e bate o teu recorde.">
   <title>BLOB — Salta e sobrevive</title>
   <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="/blob.svg" type="image/svg+xml">
+  <link rel="icon" href="/blob.svg" type="image/svg+xml">\n  <link rel="apple-touch-icon" sizes="180x180" href="/blob-180.png">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <meta name="apple-mobile-web-app-title" content="BLOB">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
     :root{color-scheme:dark;--bg:#101522;--panel:#192235;--ink:#f4f0e7;--muted:#9ba8bb;--orange:#ff875d;--yellow:#ffd477;--line:#344158}
-    *{box-sizing:border-box}
+    *{box-sizing:border-box}\n    #splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#101522;transition:opacity .35s ease,visibility .35s ease}\n    #splash.hide{opacity:0;visibility:hidden}\n    .splash-inner{text-align:center}\n    .splash-mark{width:64px;height:64px;margin:0 auto 18px;border:2px solid var(--orange);border-radius:20px;display:grid;place-items:center;color:var(--orange);font-size:34px;font-weight:700;animation:bob 1s ease-in-out infinite}\n    .splash-name{font-size:22px;font-weight:700;letter-spacing:.28em;margin-left:.28em}\n    .splash-caption{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:var(--muted);margin-top:12px}\n    .splash-track{width:100px;height:3px;background:#29364b;border-radius:5px;margin:22px auto 0;overflow:hidden}\n    .splash-progress{height:100%;width:35%;background:var(--orange);animation:load 1s ease-in-out infinite}\n    @keyframes bob{50%{transform:translateY(-5px) rotate(4deg)}}\n    @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
     html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif}
-    body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:18px}
-    .app{width:min(100%,760px);display:flex;flex-direction:column;gap:14px}
+    body{height:100svh;min-height:100svh;display:block;overflow:hidden;padding:0}
+    .app{width:min(100%,780px);height:100svh;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom))}
     header{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:15px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:15px;white-space:nowrap}.brand-word{white-space:nowrap;letter-spacing:.22em}
     .brand-mark{width:28px;height:28px;border:2px solid var(--orange);border-radius:9px;display:grid;place-items:center;color:var(--orange);font-size:16px;transform:rotate(-7deg)}
     .top-note{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
-    .game-shell{position:relative;width:100%;aspect-ratio:1.9;min-height:0;max-height:430px;overflow:hidden;border:1px solid #35435c;border-radius:18px;background:#151e30;box-shadow:0 24px 80px #05081180}
+    .game-shell{position:relative;width:100%;flex:1;min-height:300px;max-height:min(62svh,620px);overflow:hidden;border:1px solid #35435c;border-radius:18px;background:#151e30;box-shadow:0 24px 80px #05081180}
     canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
     .hud{position:absolute;inset:16px 18px auto;display:flex;justify-content:space-between;pointer-events:none}
     .score-label{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#9eabc0}
     .score-value{font-size:27px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
     .best{text-align:right}
     .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#10152222,#10152255)}
-    .panel{text-align:center;width:min(100%,340px);padding:24px 22px 20px;background:#111a2be8;border:1px solid #3a4962;border-radius:16px;box-shadow:0 12px 45px #060a14aa;backdrop-filter:blur(8px)}
+    .panel{text-align:center;width:min(100%,340px);padding:20px 16px 17px;background:#111a2be8;border:1px solid #3a4962;border-radius:16px;box-shadow:0 12px 45px #060a14aa;backdrop-filter:blur(8px)}
     .eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
-    h1{font-size:clamp(38px,8vw,56px);line-height:.95;letter-spacing:.08em;margin:0 0 12px}
-    .subtitle{font-size:13px;color:#b5c0d0;line-height:1.5;margin:0 auto 20px;max-width:250px}
+    h1{font-size:clamp(36px,8vw,52px);line-height:.95;letter-spacing:.08em;margin:0 0 12px}
+    .subtitle{font-size:13px;color:#b5c0d0;line-height:1.45;margin:0 auto 16px;max-width:250px}
     button{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;border:0;border-radius:10px;padding:14px 26px;background:var(--orange);color:#21131a;cursor:pointer;min-width:170px;box-shadow:0 4px 0 #bd5940;transition:transform .12s,filter .12s}
     button:active{transform:translateY(3px);box-shadow:0 1px 0 #bd5940}
     .hint{font:10px 'DM Mono',monospace;color:#8290a7;margin-top:16px;letter-spacing:.04em}
@@ -37,13 +37,13 @@
     .bottom{display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.04em}
     .sound{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line);min-width:0;padding:8px 11px;font:10px 'DM Mono',monospace;letter-spacing:.06em}
     .sound:active{box-shadow:none;transform:scale(.97)}
-    @media(max-width:520px){body{padding:12px}.app{gap:11px}.game-shell{aspect-ratio:1.9;min-height:0;max-height:50svh;border-radius:15px}.hud{inset:13px 14px auto}.score-value{font-size:23px}.panel{padding:21px 16px}.bottom{font-size:9px}}
-    @media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{width:min(100%,850px);gap:7px}.game-shell{aspect-ratio:2.1;min-height:210px;max-height:calc(100svh - 72px)}header{display:none}}
+    @media(max-width:520px){.app{gap:10px;padding-left:12px;padding-right:12px}.top-note{display:none}.game-shell{min-height:0;max-height:none;border-radius:15px}.hud{inset:13px 14px auto}.score-value{font-size:23px}.panel{padding:18px 14px 15px}.eyebrow{font-size:9px}h1{font-size:40px}.subtitle{font-size:12px;margin-bottom:14px}.hint{font-size:9px;margin-top:13px}.bottom{font-size:9px}}
+    @media(orientation:landscape) and (max-height:520px){.app{width:min(100%,900px);gap:7px;padding-top:8px;padding-bottom:8px}.game-shell{min-height:0;max-height:none}header{display:none}.panel{padding:12px 16px}.subtitle{margin-bottom:10px}.hint{margin-top:8px}}
   </style>
 </head>
 <body>
   <main class="app">
-    <header><div class="brand"><span class="brand-mark">B</span><span>B L O B</span></div><div class="top-note">UM JOGO PEQUENO. UM GRANDE RECORDE.</div></header>
+    <header><div class="brand"><span class="brand-mark">B</span><span class="brand-word">BLOB</span></div><div class="top-note">UM JOGO PEQUENO. UM GRANDE RECORDE.</div></header>
     <section class="game-shell" aria-label="Jogo BLOB">
       <canvas id="game" aria-label="Salta para evitar os obstáculos"></canvas>
       <div class="hud"><div><div class="score-label">PONTUAÇÃO</div><div class="score-value" id="score">0</div></div><div class="best"><div class="score-label">RECORDE</div><div class="score-value" id="best">0</div></div></div>
@@ -53,7 +53,7 @@
   </main>
 <script>
 (()=>{
- const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const splash=document.getElementById('splash');\n setTimeout(()=>splash.classList.add('hide'),850);\n const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
  const overlay=document.getElementById('overlay'),playBtn=document.getElementById('play');
  const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
  const titleEl=document.getElementById('panel-title'),copyEl=document.getElementById('panel-copy'),eyebrowEl=document.getElementById('eyebrow'),hintEl=document.getElementById('panel-hint'),soundBtn=document.getElementById('sound');
