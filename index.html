@@ -7,11 +7,29 @@
   <meta name="description" content="BLOB — um pequeno jogo arcade. Salta, desvia-te e bate o teu recorde.">
   <title>BLOB — Salta e sobrevive</title>
   <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="/blob.svg" type="image/svg+xml">\n  <link rel="apple-touch-icon" sizes="180x180" href="/blob-180.png">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <meta name="apple-mobile-web-app-title" content="BLOB">
+  <link rel="icon" href="/blob.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/blob.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BLOB">
+  <link rel="apple-touch-icon" sizes="180x180" href="/blob-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BLOB">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
     :root{color-scheme:dark;--bg:#101522;--panel:#192235;--ink:#f4f0e7;--muted:#9ba8bb;--orange:#ff875d;--yellow:#ffd477;--line:#344158}
-    *{box-sizing:border-box}\n    #splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#101522;transition:opacity .35s ease,visibility .35s ease}\n    #splash.hide{opacity:0;visibility:hidden}\n    .splash-inner{text-align:center}\n    .splash-mark{width:64px;height:64px;margin:0 auto 18px;border:2px solid var(--orange);border-radius:20px;display:grid;place-items:center;color:var(--orange);font-size:34px;font-weight:700;animation:bob 1s ease-in-out infinite}\n    .splash-name{font-size:22px;font-weight:700;letter-spacing:.28em;margin-left:.28em}\n    .splash-caption{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:var(--muted);margin-top:12px}\n    .splash-track{width:100px;height:3px;background:#29364b;border-radius:5px;margin:22px auto 0;overflow:hidden}\n    .splash-progress{height:100%;width:35%;background:var(--orange);animation:load 1s ease-in-out infinite}\n    @keyframes bob{50%{transform:translateY(-5px) rotate(4deg)}}\n    @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+    *{box-sizing:border-box}
+    #splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#101522;transition:opacity .35s ease,visibility .35s ease}
+    #splash.hide{opacity:0;visibility:hidden}
+    .splash-inner{text-align:center}
+    .splash-mark{width:64px;height:64px;margin:0 auto 18px;border:2px solid var(--orange);border-radius:20px;display:grid;place-items:center;color:var(--orange);font-size:34px;font-weight:700;animation:bob 1s ease-in-out infinite}
+    .splash-name{font-size:22px;font-weight:700;letter-spacing:.28em;margin-left:.28em}
+    .splash-caption{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:var(--muted);margin-top:12px}
+    .splash-track{width:100px;height:3px;background:#29364b;border-radius:5px;margin:22px auto 0;overflow:hidden}
+    .splash-progress{height:100%;width:35%;background:var(--orange);animation:load 1s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-5px) rotate(4deg)}}
+    @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
     html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif}
     body{height:100svh;min-height:100svh;display:block;overflow:hidden;padding:0}
     .app{width:min(100%,780px);height:100svh;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom))}
@@ -42,6 +60,7 @@
   </style>
 </head>
 <body>
+  <div id="splash" aria-label="A carregar BLOB"><div class="splash-inner"><div class="splash-mark">B</div><div class="splash-name">BLOB</div><div class="splash-caption">PREPARA-TE PARA SALTAR</div><div class="splash-track"><div class="splash-progress"></div></div></div></div>
   <main class="app">
     <header><div class="brand"><span class="brand-mark">B</span><span class="brand-word">BLOB</span></div><div class="top-note">UM JOGO PEQUENO. UM GRANDE RECORDE.</div></header>
     <section class="game-shell" aria-label="Jogo BLOB">
@@ -53,7 +72,10 @@
   </main>
 <script>
 (()=>{
- const splash=document.getElementById('splash');\n setTimeout(()=>splash.classList.add('hide'),850);\n const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const splash=document.getElementById('splash');
+ window.addEventListener('load',()=>setTimeout(()=>splash?.classList.add('hide'),650));
+ setTimeout(()=>splash?.classList.add('hide'),1800);
+ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
  const overlay=document.getElementById('overlay'),playBtn=document.getElementById('play');
  const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
  const titleEl=document.getElementById('panel-title'),copyEl=document.getElementById('panel-copy'),eyebrowEl=document.getElementById('eyebrow'),hintEl=document.getElementById('panel-hint'),soundBtn=document.getElementById('sound');
