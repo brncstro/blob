@@ -19,7 +19,7 @@
     .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:15px}
     .brand-mark{width:28px;height:28px;border:2px solid var(--orange);border-radius:9px;display:grid;place-items:center;color:var(--orange);font-size:16px;transform:rotate(-7deg)}
     .top-note{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
-    .game-shell{position:relative;width:100%;aspect-ratio: min(1.75, 760 / 420);min-height:260px;max-height:430px;overflow:hidden;border:1px solid #35435c;border-radius:18px;background:#151e30;box-shadow:0 24px 80px #05081180}
+    .game-shell{position:relative;width:100%;aspect-ratio:1.9;min-height:0;max-height:430px;overflow:hidden;border:1px solid #35435c;border-radius:18px;background:#151e30;box-shadow:0 24px 80px #05081180}
     canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
     .hud{position:absolute;inset:16px 18px auto;display:flex;justify-content:space-between;pointer-events:none}
     .score-label{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#9eabc0}
@@ -37,7 +37,7 @@
     .bottom{display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.04em}
     .sound{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line);min-width:0;padding:8px 11px;font:10px 'DM Mono',monospace;letter-spacing:.06em}
     .sound:active{box-shadow:none;transform:scale(.97)}
-    @media(max-width:520px){body{padding:12px}.app{gap:11px}.game-shell{aspect-ratio:1.12;min-height:340px;max-height:65svh;border-radius:15px}.hud{inset:13px 14px auto}.score-value{font-size:23px}.panel{padding:21px 16px}.bottom{font-size:9px}}
+    @media(max-width:520px){body{padding:12px}.app{gap:11px}.game-shell{aspect-ratio:1.9;min-height:0;max-height:50svh;border-radius:15px}.hud{inset:13px 14px auto}.score-value{font-size:23px}.panel{padding:21px 16px}.bottom{font-size:9px}}
     @media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{width:min(100%,850px);gap:7px}.game-shell{aspect-ratio:2.1;min-height:210px;max-height:calc(100svh - 72px)}header{display:none}}
   </style>
 </head>
