@@ -11,9 +11,15 @@
   "theme_color": "#101522",
   "icons": [
     {
-      "src": "/blob.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/blob-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/blob-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
