@@ -1,0 +1,20 @@
+{
+  "name": "BLOB — Salta e sobrevive",
+  "short_name": "BLOB",
+  "description": "Um pequeno jogo arcade em pixel art.",
+  "lang": "pt-PT",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "icons": [
+    {
+      "src": "/blob.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
