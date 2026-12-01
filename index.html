@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="BLOB — um pequeno jogo arcade. Salta, desvia-te e bate o teu recorde.">
+  <title>BLOB — Salta e sobrevive</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/blob.svg" type="image/svg+xml">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root{color-scheme:dark;--bg:#101522;--panel:#192235;--ink:#f4f0e7;--muted:#9ba8bb;--orange:#ff875d;--yellow:#ffd477;--line:#344158}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif}
+    body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:18px}
+    .app{width:min(100%,760px);display:flex;flex-direction:column;gap:14px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:15px}
+    .brand-mark{width:28px;height:28px;border:2px solid var(--orange);border-radius:9px;display:grid;place-items:center;color:var(--orange);font-size:16px;transform:rotate(-7deg)}
+    .top-note{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
+    .game-shell{position:relative;width:100%;aspect-ratio: min(1.75, 760 / 420);min-height:260px;max-height:430px;overflow:hidden;border:1px solid #35435c;border-radius:18px;background:#151e30;box-shadow:0 24px 80px #05081180}
+    canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
+    .hud{position:absolute;inset:16px 18px auto;display:flex;justify-content:space-between;pointer-events:none}
+    .score-label{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#9eabc0}
+    .score-value{font-size:27px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+    .best{text-align:right}
+    .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#10152222,#10152255)}
+    .panel{text-align:center;width:min(100%,340px);padding:24px 22px 20px;background:#111a2be8;border:1px solid #3a4962;border-radius:16px;box-shadow:0 12px 45px #060a14aa;backdrop-filter:blur(8px)}
+    .eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
+    h1{font-size:clamp(38px,8vw,56px);line-height:.95;letter-spacing:.08em;margin:0 0 12px}
+    .subtitle{font-size:13px;color:#b5c0d0;line-height:1.5;margin:0 auto 20px;max-width:250px}
+    button{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;border:0;border-radius:10px;padding:14px 26px;background:var(--orange);color:#21131a;cursor:pointer;min-width:170px;box-shadow:0 4px 0 #bd5940;transition:transform .12s,filter .12s}
+    button:active{transform:translateY(3px);box-shadow:0 1px 0 #bd5940}
+    .hint{font:10px 'DM Mono',monospace;color:#8290a7;margin-top:16px;letter-spacing:.04em}
+    .hidden{display:none!important}
+    .bottom{display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.04em}
+    .sound{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line);min-width:0;padding:8px 11px;font:10px 'DM Mono',monospace;letter-spacing:.06em}
+    .sound:active{box-shadow:none;transform:scale(.97)}
+    @media(max-width:520px){body{padding:12px}.app{gap:11px}.game-shell{aspect-ratio:1.12;min-height:340px;max-height:65svh;border-radius:15px}.hud{inset:13px 14px auto}.score-value{font-size:23px}.panel{padding:21px 16px}.bottom{font-size:9px}}
+    @media(orientation:landscape) and (max-height:520px){body{padding:8px}.app{width:min(100%,850px);gap:7px}.game-shell{aspect-ratio:2.1;min-height:210px;max-height:calc(100svh - 72px)}header{display:none}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand"><span class="brand-mark">B</span><span>B L O B</span></div><div class="top-note">UM JOGO PEQUENO. UM GRANDE RECORDE.</div></header>
+    <section class="game-shell" aria-label="Jogo BLOB">
+      <canvas id="game" aria-label="Salta para evitar os obstáculos"></canvas>
+      <div class="hud"><div><div class="score-label">PONTUAÇÃO</div><div class="score-value" id="score">0</div></div><div class="best"><div class="score-label">RECORDE</div><div class="score-value" id="best">0</div></div></div>
+      <div class="overlay" id="overlay"><div class="panel"><div class="eyebrow" id="eyebrow">ARCADE PIXEL · 001</div><h1 id="panel-title">BLOB</h1><p class="subtitle" id="panel-copy">Um salto de cada vez. Evita os obstáculos e vê até onde consegues chegar.</p><button id="play">JOGAR</button><div class="hint" id="panel-hint">TOCA · CLICA · OU CARREGA NA ESPAÇO</div></div></div>
+    </section>
+    <footer class="bottom"><span>FEITO PARA MAIS UMA TENTATIVA.</span><button class="sound" id="sound" aria-label="Ligar ou desligar som">SOM: ON</button></footer>
+  </main>
+<script>
+(()=>{
+ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const overlay=document.getElementById('overlay'),playBtn=document.getElementById('play');
+ const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+ const titleEl=document.getElementById('panel-title'),copyEl=document.getElementById('panel-copy'),eyebrowEl=document.getElementById('eyebrow'),hintEl=document.getElementById('panel-hint'),soundBtn=document.getElementById('sound');
+ const W=800,H=420,ground=344;
+ let state='ready',score=0,best=Number(localStorage.getItem('blob-best')||0),speed=4.2,frame=0,last=0,spawn=0,obstacles=[],particles=[],soundOn=true,audio=null;
+ let player={x:125,y:ground-30,w:31,h:30,vy:0,onGround:true};
+ bestEl.textContent=best;
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}
+ new ResizeObserver(resize).observe(canvas);resize();
+ function beep(freq=440,duration=.07,type='square',volume=.025){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.value=volume;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ function drawBlob(x,y){
+   // Corpo pixel-art original, com pequenos ressaltos e olhos expressivos.
+   rect(x+6,y,19,3,'#ffb18b');rect(x+2,y+3,27,5,'#ff9b70');rect(x,y+8,31,14,'#ff875d');rect(x+3,y+22,25,6,'#ef694e');rect(x+8,y+27,15,3,'#d95646');
+   rect(x+7,y+7,5,7,'#fff0d7');rect(x+20,y+7,5,7,'#fff0d7');rect(x+9,y+9,3,5,'#24263b');rect(x+22,y+9,3,5,'#24263b');rect(x+10,y+10,1,2,'#fff');
+   rect(x+14,y+19,5,2,'#8e3d42');rect(x+12,y+18,2,1,'#8e3d42');rect(x+19,y+18,2,1,'#8e3d42');
+   rect(x+5,y+4,4,2,'#ffd0a5');rect(x+24,y+4,3,2,'#ffd0a5');
+ }
+ function background(){
+   rect(0,0,W,H,'#151f32');
+   // lua e estrelas
+   rect(652,62,28,4,'#52627c');rect(646,68,40,4,'#52627c');rect(652,72,28,4,'#52627c');
+   for(let i=0;i<42;i++){let x=(i*173+31)%W,y=(i*79+23)%260;rect(x,y,(i%5===0?3:2),(i%5===0?3:2),i%3===0?'#ffd477':'#667b9c')}
+   // silhueta distante
+   rect(0,286,W,58,'#1b2b40');for(let i=0;i<10;i++){let x=i*94-20;rect(x,270+(i%3)*9,48,75,'#1b2b40');rect(x+9,262+(i%3)*9,30,15,'#1b2b40')}
+   rect(0,ground,W,H-ground,'#26384a');rect(0,ground,W,5,'#93a27f');
+   for(let x=-(frame*.7%52);x<W;x+=52){rect(x,ground+19,23,3,'#40556a');rect(x+27,ground+36,10,3,'#40556a')}
+ }
+ function drawObstacle(o){
+   const x=o.x,y=ground-o.h;
+   if(o.type===0){rect(x+7,y,22,o.h,'#75a7a0');rect(x+3,y+8,30,8,'#9bd0b5');rect(x+10,y+3,5,5,'#c7e4c4');rect(x+9,ground-5,5,5,'#426d72');rect(x+23,ground-5,5,5,'#426d72')}
+   else{rect(x+8,y+9,20,o.h-9,'#a78acb');rect(x+2,y+9,32,8,'#d2a7ed');rect(x+12,y,12,10,'#e5c4ff');rect(x+15,y+15,4,Math.max(4,o.h-22),'#d0b1ed')}
+ }
+ function draw(){
+   ctx.clearRect(0,0,W,H);background();
+   obstacles.forEach(drawObstacle);
+   particles.forEach(p=>rect(p.x,p.y,p.s,p.s,p.c));
+   if(state!=='ready')drawBlob(player.x,player.y);else drawBlob(player.x,ground-30);
+   if(state==='ready'){rect(0,ground+5,W,2,'#53677a')}
+ }
+ function reset(){score=0;speed=4.2;frame=0;spawn=0;obstacles=[];particles=[];player.y=ground-player.h;player.vy=0;player.onGround=true;scoreEl.textContent='0'}
+ function start(){reset();state='running';overlay.classList.add('hidden');last=performance.now();beep(540,.08);requestAnimationFrame(loop)}
+ function end(){state='over';beep(150,.22,'sawtooth',.04);if(score>best){best=score;localStorage.setItem('blob-best',String(best));bestEl.textContent=best}
+   titleEl.textContent='FIM DE JOGO';eyebrowEl.textContent='BOA TENTATIVA';copyEl.textContent='Conseguiste '+score+' ponto'+(score===1?'':'s')+'. Mais uma?';playBtn.textContent='TENTAR OUTRA VEZ';hintEl.textContent='O RECORDE FICA GUARDADO';overlay.classList.remove('hidden')}
+ function jump(){if(state==='ready'){start();return}if(state==='over')return;if(player.onGround){player.vy=-11.7;player.onGround=false;beep(390,.055,'square',.018)}}
+ function loop(t){if(state!=='running')return;const dt=Math.min((t-last)/16.67,2);last=t;frame+=dt;
+   player.vy+=.62*dt;player.y+=player.vy*dt;if(player.y>=ground-player.h){player.y=ground-player.h;player.vy=0;player.onGround=true}
+   speed=Math.min(9.2,4.2+score*.075);spawn-=dt;
+   if(spawn<=0){const h=28+Math.random()*26;obstacles.push({x:W+20,h,type:Math.random()>.5?1:0,passed:false});spawn=Math.max(68,112-Math.random()*20-score*.45)}
+   obstacles.forEach(o=>{o.x-=speed*dt;if(!o.passed&&o.x+36<player.x){o.passed=true;score++;scoreEl.textContent=score;if(score%5===0)beep(660,.06,'square',.02)}
+     const px=player.x+5,py=player.y+4,pw=player.w-10,ph=player.h-6,ox=o.x+4,oy=ground-o.h+5,ow=27,oh=o.h-5;
+     if(px<ox+ow&&px+pw>ox&&py<oy+oh&&py+ph>oy)end();
+   });
+   obstacles=obstacles.filter(o=>o.x>-50);
+   if(Math.random()<.16*dt)particles.push({x:player.x+Math.random()*20,y:ground+8+Math.random()*22,s:2,c:'#536c7d'});
+   particles.forEach(p=>p.x-=speed*.6*dt);particles=particles.filter(p=>p.x>-5);
+   draw();if(state==='running')requestAnimationFrame(loop);
+ }
+ playBtn.addEventListener('click',start);
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+ window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(state==='over')start();else jump()}});
+ soundBtn.addEventListener('click',()=>{soundOn=!soundOn;soundBtn.textContent='SOM: '+(soundOn?'ON':'OFF');if(soundOn)beep(520,.06)});
+ draw();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
