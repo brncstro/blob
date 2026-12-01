@@ -1,19 +1,20 @@
 # BLOB
 
-BLOB é um jogo arcade para browser e telemóvel, com visual minimalista e dois modos de jogo.
+BLOB é um jogo arcade infinito para browser e telemóvel. Uma personagem, um controlo: toca para saltar.
 
-## Modos
-- **Infinito:** tenta sobreviver e bater o teu recorde.
-- **Níveis:** completa percursos com dificuldade crescente.
+## MVP
+- Modo infinito com dificuldade progressiva.
+- Obstáculos organizados em padrões rítmicos.
+- Batida musical original sintetizada no próprio jogo e sincronizada com os padrões.
+- Pontuação e recorde guardado no dispositivo.
+- Ecrã de entrada, pausa e fim de jogo.
+- Controlos por toque, clique e barra de espaços.
+- PWA instalável e suporte offline depois da primeira visita.
 
 ## Controlos
-- Toque / clique / Espaço: saltar.
-- Deslizar para baixo / seta para baixo: deslizar.
-- Deslizar para cima / seta para cima: inverter a gravidade.
-- A música e os efeitos sonoros podem ser ligados ou desligados separadamente.
-
-## PWA
-A aplicação pode ser instalada no ecrã principal e guarda os ficheiros essenciais para utilização offline depois da primeira visita.
+- Toque / clique / Espaço / seta para cima: saltar.
+- Escape: pausa no computador.
+- Música e efeitos sonoros podem ser desligados separadamente.
 
 ## Tecnologia
 HTML, CSS e JavaScript, sem dependências, contas ou base de dados.
