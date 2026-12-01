@@ -1,14 +1,19 @@
 # BLOB
 
-Um pequeno jogo arcade em pixel art, inspirado na simplicidade dos endless runners clássicos.
+BLOB é um jogo arcade para browser e telemóvel, com visual minimalista e dois modos de jogo.
 
-## Como jogar
-- Toca ou clica para saltar.
-- No computador também podes usar a barra de espaços ou a seta para cima.
-- Evita os obstáculos e tenta bater o teu recorde.
+## Modos
+- **Infinito:** tenta sobreviver e bater o teu recorde.
+- **Níveis:** completa percursos com dificuldade crescente.
 
-## Executar localmente
-Abre a pasta num servidor local (por exemplo, a extensão Live Server do VS Code) ou publica na Vercel. O jogo não precisa de instalação de dependências nem de base de dados.
+## Controlos
+- Toque / clique / Espaço: saltar.
+- Deslizar para baixo / seta para baixo: deslizar.
+- Deslizar para cima / seta para cima: inverter a gravidade.
+- A música e os efeitos sonoros podem ser ligados ou desligados separadamente.
 
 ## PWA
-Depois da primeira visita, o jogo pode funcionar offline através do service worker. Em iPhone, abre no Safari e escolhe **Partilhar → Adicionar ao ecrã principal**.
+A aplicação pode ser instalada no ecrã principal e guarda os ficheiros essenciais para utilização offline depois da primeira visita.
+
+## Tecnologia
+HTML, CSS e JavaScript, sem dependências, contas ou base de dados.
