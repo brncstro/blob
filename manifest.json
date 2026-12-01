@@ -1,26 +1,16 @@
 {
-  "name": "BLOB — Salta e sobrevive",
+  "name": "BLOB — Salta, desliza e muda a gravidade",
   "short_name": "BLOB",
-  "description": "Um pequeno jogo arcade em pixel art.",
+  "description": "Um jogo arcade minimalista com dois modos de jogo.",
   "lang": "pt-PT",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101522",
-  "theme_color": "#101522",
+  "background_color": "#10121b",
+  "theme_color": "#10121b",
   "icons": [
-    {
-      "src": "/blob-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/blob-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src":"/blob-180.png","sizes":"180x180","type":"image/png","purpose":"any"},
+    {"src":"/blob-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
