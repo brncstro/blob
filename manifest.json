@@ -1,14 +1,14 @@
 {
-  "name": "BLOB — Salta, desliza e muda a gravidade",
+  "name": "BLOB — Salta ao ritmo",
   "short_name": "BLOB",
-  "description": "Um jogo arcade minimalista com dois modos de jogo.",
+  "description": "Um jogo arcade infinito em Pixel Art, com obstáculos ao ritmo da música.",
   "lang": "pt-PT",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#10121b",
-  "theme_color": "#10121b",
+  "background_color": "#11131d",
+  "theme_color": "#11131d",
   "icons": [
     {"src":"/blob-180.png","sizes":"180x180","type":"image/png","purpose":"any"},
     {"src":"/blob-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
