@@ -1,5 +1,5 @@
-const CACHE = 'blob-mvp-v5';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/blob.svg', '/blob-180.png', '/blob-512.png'];
+const CACHE = 'blob-mvp-v6';
+const ASSETS = ['/', '/index.html', '/manifest.json', '/blob.svg', '/blob-180.png', '/blob-512.png', '/robots.txt', '/sitemap.xml'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
 self.addEventListener('fetch', event => {
