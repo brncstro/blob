@@ -272,7 +272,7 @@ function start(){reset();state='running';overlay.classList.add('hidden');$('stat
 function endGame(){if(state!=='running')return;state='over';musicStop();note(115,.3,'sawtooth',.045);if(score>best){best=score;localStorage.setItem('blob-best',String(best));updateHud()}panel('FIM DE JOGO','QUASE LÁ',score+' pontos. A próxima tentativa pode ser a melhor.','TENTAR DE NOVO','VOLTAR AO INÍCIO','TOCA NO BOTÃO PARA VOLTAR AO JOGO','gameover');$('status').textContent='RECORDE: '+best}
 function jump(){if(state!=='running')return;if(player.grounded){player.vy=-735;player.grounded=false;player.squash=0;note(470,.075,'triangle',.03)}}
 function changeFloor(direction){if(state!=='running')return;const next=Math.max(0,Math.min(FLOOR_COUNT-1,player.targetFloor+direction));if(next!==player.targetFloor){player.targetFloor=next;note(direction>0?620:390,.08,'sine',.018)}}
-function updateFloor(dt){const diff=player.targetFloor-player.floor;player.floor+=diff*Math.min(1,dt*9);if(Math.abs(diff)<.012)player.floor=player.targetFloor}
+function updateFloor(dt){const oldBase=floorY(player.floor);const diff=player.targetFloor-player.floor;player.floor+=diff*Math.min(1,dt*9);if(Math.abs(diff)<.012)player.floor=player.targetFloor;if(player.grounded)player.y+=floorY(player.floor)-oldBase}
 function spawnOnBeat(n){const every=score<8?2:score<22?2:1;if(n%every!==0)return;const pattern=n%(score<8?8:score<22?6:5);const w=portrait?34:42,h=portrait?42:40;const hard=score>=22;if(pattern===1&&score<8)return;if(pattern===3&&score<22)return;
  const maxFloor=score<5?1:2;
  let lane=Math.floor(Math.random()*(maxFloor+1));
